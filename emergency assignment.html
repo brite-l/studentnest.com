@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentNest NG - Affordable Student Accommodation in Nigeria</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #f59e0b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-card: #ffffff;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: var(--transition);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo i {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: 2px solid var(--border);
+            padding: 0.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .search-box {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            border: 1px solid var(--border);
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 200px;
+            padding: 1rem;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .search-select {
+            padding: 1rem;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-width: 150px;
+            cursor: pointer;
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 3rem 2rem;
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Properties Section */
+        .properties {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.5rem;
+            border: 2px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .property-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .property-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .property-image {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .property-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .property-card:hover .property-image img {
+            transform: scale(1.05);
+        }
+
+        .property-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--secondary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .property-favorite {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .property-favorite:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        .property-content {
+            padding: 1.5rem;
+        }
+
+        .property-type {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--bg-secondary);
+            color: var(--primary);
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .property-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .property-location {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .property-features {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .property-features span {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .property-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .property-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .property-price span {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            width: 90%;
+            max-width: 500px;
+            padding: 2rem;
+            position: relative;
+            animation: slideIn 0.3s ease;
+            border: 1px solid var(--border);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.875rem;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .login-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .login-tab {
+            flex: 1;
+            padding: 1rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-muted);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .login-tab.active {
+            color: var(--primary);
+        }
+
+        .login-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        .user-type-selector {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .user-type-btn {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid var(--border);
+            background: var(--bg-primary);
+            border-radius: var(--radius);
+            cursor: pointer;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .user-type-btn.active {
+            border-color: var(--primary);
+            background: rgba(37, 99, 235, 0.1);
+        }
+
+        .user-type-btn i {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            display: block;
+            color: var(--primary);
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: var(--radius);
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+
+        .alert-error {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border: 1px solid var(--danger);
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            display: none;
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+        }
+
+        .dashboard.active {
+            display: flex;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: var(--bg-card);
+            border-right: 1px solid var(--border);
+            padding: 2rem;
+            position: fixed;
+            height: 100%;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .user-details h4 {
+            font-weight: 600;
+        }
+
+        .user-details p {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: var(--radius);
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+        }
+
+        .main-content {
+            margin-left: 280px;
+            flex: 1;
+            padding: 2rem;
+            background: var(--bg-secondary);
+            min-height: calc(100vh - 80px);
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-card {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+        }
+
+        .dashboard-card h3 {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .dashboard-card .value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .dashboard-card .change {
+            font-size: 0.875rem;
+            color: var(--success);
+            margin-top: 0.25rem;
+        }
+
+        /* Property Detail Modal */
+        .property-detail-modal .modal-content {
+            max-width: 900px;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .property-detail-header {
+            position: relative;
+            height: 400px;
+        }
+
+        .property-detail-header img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .property-detail-body {
+            padding: 2rem;
+        }
+
+        .property-detail-title {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .property-detail-price {
+            font-size: 2rem;
+            color: var(--primary);
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .property-detail-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .property-amenities {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .amenity-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .amenity-item i {
+            color: var(--success);
+            width: 20px;
+        }
+
+        .contact-card {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+        }
+
+        .contact-card h3 {
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            padding: 3rem 2rem 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .properties-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                width: 100%;
+                position: relative;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .dashboard {
+                flex-direction: column;
+            }
+
+            .property-detail-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-input,
+            .search-select {
+                width: 100%;
+            }
+        }
+
+        /* Loading State */
+        .skeleton {
+            background: linear-gradient(90deg, var(--bg-secondary) 25%, var(--border) 50%, var(--bg-secondary) 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            border-radius: var(--radius);
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--bg-card);
+            color: var(--text-primary);
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 3000;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.success {
+            border-left: 4px solid var(--success);
+        }
+
+        .toast.error {
+            border-left: 4px solid var(--danger);
+        }
+
+        /* Hide sections initially */
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="showSection('home')">
+                <i class="fas fa-graduation-cap"></i>
+                StudentNest<span style="color: var(--secondary);">NG</span>
+            </a>
+            
+            <div class="nav-links">
+                <a href="#" onclick="showSection('home')">Home</a>
+                <a href="#" onclick="showSection('properties')">Properties</a>
+                <a href="#" onclick="showSection('about')">About</a>
+                <a href="#" onclick="showSection('contact')">Contact</a>
+            </div>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Theme">
+                    <i class="fas fa-moon" id="theme-icon"></i>
+                </button>
+                <button class="btn btn-primary" onclick="openLoginModal()">
+                    <i class="fas fa-user"></i> Login
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main id="main-container">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>Find Your Perfect <span>Student Home</span> in Nigeria</h1>
+                    <p>Affordable, verified accommodations near universities across Lagos, Abuja, Ibadan, and more. Starting from ₦150,000/year.</p>
+                    
+                    <div class="search-box">
+                        <input type="text" class="search-input" placeholder="Search by location (e.g., Yaba, Kubwa...)" id="searchInput">
+                        <select class="search-select" id="typeFilter">
+                            <option value="all">All Types</option>
+                            <option value="self-contain">Self-Contain</option>
+                            <option value="flat">Flat/Apartment</option>
+                            <option value="bungalow">Bungalow</option>
+                            <option value="hostel">Student Hostel</option>
+                        </select>
+                        <select class="search-select" id="priceFilter">
+                            <option value="all">Any Price</option>
+                            <option value="low">Under ₦300k</option>
+                            <option value="mid">₦300k - ₦600k</option>
+                            <option value="high">Above ₦600k</option>
+                        </select>
+                        <button class="btn btn-primary" onclick="filterProperties()">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <h3>500+</h3>
+                        <p>Verified Listings</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>50+</h3>
+                        <p>University Areas</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>10k+</h3>
+                        <p>Happy Students</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>₦150k</h3>
+                        <p>Starting Price</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Properties -->
+            <div class="properties">
+                <div class="section-header">
+                    <h2>Featured Accommodations</h2>
+                    <p>Hand-picked affordable options for students</p>
+                </div>
+
+                <div class="filters">
+                    <button class="filter-btn active" onclick="filterByType('all')">All</button>
+                    <button class="filter-btn" onclick="filterByType('self-contain')">Self-Contain</button>
+                    <button class="filter-btn" onclick="filterByType('flat')">Flats</button>
+                    <button class="filter-btn" onclick="filterByType('bungalow')">Bungalows</button>
+                    <button class="filter-btn" onclick="filterByType('hostel')">Hostels</button>
+                </div>
+
+                <div class="properties-grid" id="propertiesGrid">
+                    <!-- Properties will be injected here by JavaScript -->
+                </div>
+
+                <div style="text-align: center; margin-top: 3rem;">
+                    <button class="btn btn-secondary" onclick="loadMoreProperties()">
+                        <i class="fas fa-spinner"></i> Load More Properties
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Properties Section -->
+        <section id="properties" class="section">
+            <div style="margin-top: 100px; padding: 2rem; max-width: 1200px; margin-left: auto; margin-right: auto;">
+                <div class="section-header">
+                    <h2>All Properties</h2>
+                    <p>Browse our complete collection of student accommodations</p>
+                </div>
+                <div class="properties-grid" id="allPropertiesGrid"></div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div style="margin-top: 100px; padding: 2rem; max-width: 800px; margin-left: auto; margin-right: auto; text-align: center;">
+                <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">About StudentNest NG</h2>
+                <p style="font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 2rem;">
+                    We are Nigeria's premier student accommodation platform, connecting students with affordable, 
+                    verified housing options near major universities. Our mission is to eliminate housing stress 
+                    for students by providing transparent pricing, virtual tours, and secure booking.
+                </p>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-top: 3rem;">
+                    <div style="padding: 2rem; background: var(--bg-card); border-radius: var(--radius); border: 1px solid var(--border);">
+                        <i class="fas fa-shield-alt" style="font-size: 2rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                        <h3>Verified Listings</h3>
+                        <p style="color: var(--text-secondary);">All properties are physically inspected and verified</p>
+                    </div>
+                    <div style="padding: 2rem; background: var(--bg-card); border-radius: var(--radius); border: 1px solid var(--border);">
+                        <i class="fas fa-money-bill-wave" style="font-size: 2rem; color: var(--success); margin-bottom: 1rem;"></i>
+                        <h3>No Agent Fees</h3>
+                        <p style="color: var(--text-secondary);">Direct connection with landlords, no hidden charges</p>
+                    </div>
+                    <div style="padding: 2rem; background: var(--bg-card); border-radius: var(--radius); border: 1px solid var(--border);">
+                        <i class="fas fa-headset" style="font-size: 2rem; color: var(--secondary); margin-bottom: 1rem;"></i>
+                        <h3>24/7 Support</h3>
+                        <p style="color: var(--text-secondary);">Round the clock assistance for all students</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div style="margin-top: 100px; padding: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                <div style="background: var(--bg-card); padding: 2rem; border-radius: var(--radius); border: 1px solid var(--border);">
+                    <h2 style="text-align: center; margin-bottom: 2rem;">Contact Us</h2>
+                    <form onsubmit="handleContactSubmit(event)">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" required placeholder="Enter your name">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" required placeholder="your@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea style="width: 100%; padding: 0.875rem; border: 2px solid var(--border); border-radius: var(--radius); background: var(--bg-primary); color: var(--text-primary); min-height: 120px; resize: vertical;" placeholder="How can we help you?"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                    <div style="margin-top: 2rem; text-align: center; color: var(--text-secondary);">
+                        <p><i class="fas fa-envelope"></i> support@studentnest.ng</p>
+                        <p><i class="fas fa-phone"></i> +234 801 234 5678</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Student Dashboard -->
+    <div id="studentDashboard" class="dashboard">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="user-info">
+                    <div class="user-avatar" id="studentAvatar">ST</div>
+                    <div class="user-details">
+                        <h4 id="studentName">Student User</h4>
+                        <p>Student Account</p>
+                    </div>
+                </div>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active" onclick="showDashboardTab('overview')"><i class="fas fa-home"></i> Overview</a></li>
+                <li><a href="#" onclick="showDashboardTab('saved')"><i class="fas fa-heart"></i> Saved Properties</a></li>
+                <li><a href="#" onclick="showDashboardTab('applications')"><i class="fas fa-file-alt"></i> My Applications</a></li>
+                <li><a href="#" onclick="showDashboardTab('messages')"><i class="fas fa-envelope"></i> Messages</a></li>
+                <li><a href="#" onclick="showDashboardTab('settings')"><i class="fas fa-cog"></i> Settings</a></li>
+                <li style="margin-top: 2rem;"><a href="#" onclick="logout()" style="color: var(--danger);"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </aside>
+        
+        <div class="main-content">
+            <div class="dashboard-header">
+                <h2 class="dashboard-title">Student Dashboard</h2>
+                <button class="btn btn-primary" onclick="showSection('home')">
+                    <i class="fas fa-search"></i> Browse Properties
+                </button>
+            </div>
+
+            <div id="overviewTab" class="dashboard-tab active">
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3>Saved Properties</h3>
+                        <div class="value" id="savedCount">0</div>
+                        <div class="change">+2 this week</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Active Applications</h3>
+                        <div class="value">1</div>
+                        <div class="change">Pending approval</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Messages</h3>
+                        <div class="value">3</div>
+                        <div class="change">2 unread</div>
+                    </div>
+                </div>
+                
+                <div style="background: var(--bg-card); padding: 2rem; border-radius: var(--radius); border: 1px solid var(--border);">
+                    <h3 style="margin-bottom: 1.5rem;">Recent Activity</h3>
+                    <div id="recentActivity">
+                        <p style="color: var(--text-muted); text-align: center; padding: 2rem;">No recent activity</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="savedTab" class="dashboard-tab" style="display: none;">
+                <h3 style="margin-bottom: 1.5rem;">Your Saved Properties</h3>
+                <div class="properties-grid" id="savedPropertiesGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="dashboard">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="user-info">
+                    <div class="user-avatar" style="background: var(--secondary);">AD</div>
+                    <div class="user-details">
+                        <h4>Admin User</h4>
+                        <p>Administrator</p>
+                    </div>
+                </div>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active" onclick="showAdminTab('dashboard')"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                <li><a href="#" onclick="showAdminTab('properties')"><i class="fas fa-building"></i> Manage Properties</a></li>
+                <li><a href="#" onclick="showAdminTab('users')"><i class="fas fa-users"></i> Users</a></li>
+                <li><a href="#" onclick="showAdminTab('bookings')"><i class="fas fa-calendar-check"></i> Bookings</a></li>
+                <li><a href="#" onclick="showAdminTab('reports')"><i class="fas fa-flag"></i> Reports</a></li>
+                <li style="margin-top: 2rem;"><a href="#" onclick="logout()" style="color: var(--danger);"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </aside>
+        
+        <div class="main-content">
+            <div class="dashboard-header">
+                <h2 class="dashboard-title">Admin Dashboard</h2>
+                <button class="btn btn-primary" onclick="openAddPropertyModal()">
+                    <i class="fas fa-plus"></i> Add Property
+                </button>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3>Total Properties</h3>
+                    <div class="value">156</div>
+                    <div class="change">+12 this month</div>
+                </div>
+                <div class="dashboard-card">
+                    <h3>Active Students</h3>
+                    <div class="value">1,234</div>
+                    <div class="change">+56 this week</div>
+                </div>
+                <div class="dashboard-card">
+                    <h3>Pending Verifications</h3>
+                    <div class="value">8</div>
+                    <div class="change" style="color: var(--warning);">Requires attention</div>
+                </div>
+                <div class="dashboard-card">
+                    <h3>Total Revenue</h3>
+                    <div class="value">₦2.4M</div>
+                    <div class="change">+15% from last month</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeLoginModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <h2 class="modal-title">Welcome Back</h2>
+            
+            <div class="user-type-selector">
+                <div class="user-type-btn active" onclick="selectUserType('student')">
+                    <i class="fas fa-graduation-cap"></i>
+                    <div>Student</div>
+                </div>
+                <div class="user-type-btn" onclick="selectUserType('admin')">
+                    <i class="fas fa-user-shield"></i>
+                    <div>Admin</div>
+                </div>
+            </div>
+
+            <div class="alert" id="loginAlert"></div>
+
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="loginEmail" required placeholder="student@university.edu.ng">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </form>
+
+            <div style="text-align: center; margin-top: 1.5rem; color: var(--text-muted);">
+                <p>Don't have an account? <a href="#" style="color: var(--primary); text-decoration: none; font-weight: 600;">Register here</a></p>
+                <p style="margin-top: 0.5rem; font-size: 0.875rem;">
+                    <strong>Demo:</strong> student@demo.com / admin@demo.com (any password)
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Property Detail Modal -->
+    <div id="propertyModal" class="modal property-detail-modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closePropertyModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="propertyDetailContent"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer" id="mainFooter">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>StudentNest NG</h4>
+                <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                    Connecting students with affordable, verified accommodations across Nigeria.
+                </p>
+                <div style="display: flex; gap: 1rem;">
+                    <a href="#" style="width: 40px; height: 40px; background: var(--bg-secondary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text-secondary);"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" style="width: 40px; height: 40px; background: var(--bg-secondary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text-secondary);"><i class="fab fa-twitter"></i></a>
+                    <a href="#" style="width: 40px; height: 40px; background: var(--bg-secondary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text-secondary);"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#" onclick="showSection('home')">Home</a></li>
+                    <li><a href="#" onclick="showSection('properties')">Properties</a></li>
+                    <li><a href="#" onclick="showSection('about')">About Us</a></li>
+                    <li><a href="#" onclick="showSection('contact')">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Property Types</h4>
+                <ul>
+                    <li><a href="#" onclick="filterByType('self-contain')">Self-Contain</a></li>
+                    <li><a href="#" onclick="filterByType('flat')">Flats & Apartments</a></li>
+                    <li><a href="#" onclick="filterByType('bungalow')">Bungalows</a></li>
+                    <li><a href="#" onclick="filterByType('hostel')">Student Hostels</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Safety Guidelines</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 StudentNest NG. All rights reserved. | Designed for Nigerian Students</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Operation successful</span>
+    </div>
+
+    <script>
+        // Sample Property Data with Real Nigerian Pricing
+        const properties = [
+            {
+                id: 1,
+                title: "Modern Self-Contain in Yaba",
+                location: "Yaba, Lagos (Near UNILAG)",
+                type: "self-contain",
+                price: 250000,
+                period: "per year",
+                image: "https://kimi-web-img.moonshot.cn/img/images.propertypro.ng/496a7cda8f1e0213e4d0e21b70d731535d9624d2.jpg",
+                beds: 1,
+                baths: 1,
+                area: "15 sqm",
+                amenities: ["WiFi", "24/7 Power", "Security", "Water Supply"],
+                description: "Perfect for UNILAG students. Fully furnished self-contain with modern amenities.",
+                available: true,
+                verified: true
+            },
+            {
+                id: 2,
+                title: "2-Bedroom Flat near University of Ibadan",
+                location: "Bodija, Ibadan",
+                type: "flat",
+                price: 350000,
+                period: "per year",
+                image: "https://kimi-web-img.moonshot.cn/img/images.propertypro.ng/7269012410a731c287f54280dde71fb1507039c9.jpg",
+                beds: 2,
+                baths: 2,
+                area: "45 sqm",
+                amenities: ["Parking", "Prepaid Meter", "Gated Estate", "Running Water"],
+                description: "Spacious 2-bedroom flat perfect for sharing between 2-3 students.",
+                available: true,
+                verified: true
+            },
+            {
+                id: 3,
+                title: "Student Hostel - Cedar House",
+                location: "Ibeju-Lekki, Lagos",
+                type: "hostel",
+                price: 180000,
+                period: "per year",
+                image: "https://kimi-web-img.moonshot.cn/img/studentaccommod8.com/f7b4a24644aea4832ecd47994fe6804125e367c8.jpg",
+                beds: 1,
+                baths: 1,
+                area: "12 sqm",
+                amenities: ["Furnished", "Study Area", "Kitchen", "Laundry"],
+                description: "Purpose-built student accommodation with all facilities included.",
+                available: true,
+                verified: true
+            },
+            {
+                id: 4,
+                title: "Affordable Bungalow in Kubwa",
+                location: "Kubwa, Abuja",
+                type: "bungalow",
+                price: 450000,
+                period: "per year",
+                image: "https://kimi-web-img.moonshot.cn/img/images.propertypro.ng/42597cb8bd1959b9cb1c7e8d502cd18be743e07f.jpg",
+                beds: 3,
+                baths: 2,
+                area: "80 sqm",
+                amenities: ["Compound Space", "Borehole", "Security Post", "Parking"],
+                description: "Standalone bungalow perfect for group of students in Abuja.",
+                available: true,
+                verified: true
+            },
+            {
+                id: 5,
+                title: "Luxury Self-Contain in Ife",
+                location: "Ile-Ife, Osun State (Near OAU)",
+                type: "self-contain",
+                price: 200000,
+                period: "per year",
+                image: "https://kimi-web-img.moonshot.cn/img/images.privateproperty.com.ng/7d102c88bd93776ddf6aab91249eeba78e7c06d0.jpeg",
+                beds: 1,
+                baths: 1,
+                area: "20 sqm",
+                amenities: ["AC", "TV", "Modern Toilet", "Kitchenette"],
+                description: "Premium self-contain accommodation near Obafemi Awolowo University.",
+                available: true,
+                verified: true
+            },
+            {
+                id: 6,
+                title: "Shared Hostel Room - 4 Man",
+                location: "Ago-Iwoye, Ogun State (OOU)",
+                type: "hostel",
+                price: 120000,
+                period: "per year",
+                image: "https://kimi-web-img.moonshot.cn/img/studentaccommod8.com/7f488b6d2e682cc368163c679a1e479cd6706037.jpg",
+                beds: 4,
+                baths: 2,
+                area: "30 sqm",
+                amenities: ["Bunk Beds", "Wardrobes", "Reading Tables", "Common Room"],
+                description: "Economical shared accommodation for Olabisi Onabanjo University students.",
+                available: true,
+                verified: true
+            }
+        ];
+
+        // State Management
+        let currentUser = null;
+        let savedProperties = [];
+        let currentFilter = 'all';
+        let darkMode = false;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProperties();
+            checkTheme();
+            
+            // Load saved properties from localStorage
+            const saved = localStorage.getItem('savedProperties');
+            if (saved) savedProperties = JSON.parse(saved);
+        });
+
+        // Theme Toggle
+        function toggleTheme() {
+            darkMode = !darkMode;
+            document.documentElement.setAttribute('data-theme', darkMode ? 'dark' : 'light');
+            localStorage.setItem('darkMode', darkMode);
+            updateThemeIcon();
+        }
+
+        function checkTheme() {
+            const saved = localStorage.getItem('darkMode');
+            if (saved === 'true') {
+                darkMode = true;
+                document.documentElement.setAttribute('data-theme', 'dark');
+                updateThemeIcon();
+            }
+        }
+
+        function updateThemeIcon() {
+            const icon = document.getElementById('theme-icon');
+            icon.className = darkMode ? 'fas fa-sun' : 'fas fa-moon';
+        }
+
+        // Navigation
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Hide dashboards
+            document.getElementById('studentDashboard').classList.remove('active');
+            document.getElementById('adminDashboard').classList.remove('active');
+            document.getElementById('mainFooter').style.display = 'block';
+            
+            // Show selected section
+            if (sectionName === 'home') {
+                document.getElementById('home').classList.add('active');
+            } else if (sectionName === 'properties') {
+                document.getElementById('properties').classList.add('active');
+                renderAllProperties();
+            } else if (sectionName === 'about') {
+                document.getElementById('about').classList.add('active');
+            } else if (sectionName === 'contact') {
+                document.getElementById('contact').classList.add('active');
+            }
+            
+            window.scrollTo(0, 0);
+        }
+
+        // Property Rendering
+        function renderProperties(filtered = properties.slice(0, 6)) {
+            const grid = document.getElementById('propertiesGrid');
+            grid.innerHTML = filtered.map(property => createPropertyCard(property)).join('');
+        }
+
+        function renderAllProperties() {
+            const grid = document.getElementById('allPropertiesGrid');
+            grid.innerHTML = properties.map(property => createPropertyCard(property)).join('');
+        }
+
+        function createPropertyCard(property) {
+            const isSaved = savedProperties.includes(property.id);
+            const priceFormatted = '₦' + property.price.toLocaleString();
+            
+            return `
+                <div class="property-card" onclick="openPropertyDetail(${property.id})">
+                    <div class="property-image">
+                        <img src="${property.image}" alt="${property.title}" loading="lazy">
+                        ${property.verified ? '<span class="property-badge"><i class="fas fa-check-circle"></i> Verified</span>' : ''}
+                        <button class="property-favorite" onclick="event.stopPropagation(); toggleSave(${property.id})" style="${isSaved ? 'background: var(--danger); color: white;' : ''}">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="property-content">
+                        <span class="property-type">${property.type.replace('-', ' ').toUpperCase()}</span>
+                        <h3 class="property-title">${property.title}</h3>
+                        <div class="property-location">
+                            <i class="fas fa-map-marker-alt"></i> ${property.location}
+                        </div>
+                        <div class="property-features">
+                            <span><i class="fas fa-bed"></i> ${property.beds} Bed${property.beds > 1 ? 's' : ''}</span>
+                            <span><i class="fas fa-bath"></i> ${property.baths} Bath</span>
+                            <span><i class="fas fa-ruler-combined"></i> ${property.area}</span>
+                        </div>
+                        <div class="property-footer">
+                            <div class="property-price">
+                                ${priceFormatted} <span>/ ${property.period}</span>
+                            </div>
+                            <button class="btn btn-primary" style="padding: 0.5rem 1rem;" onclick="event.stopPropagation(); inquireProperty(${property.id})">
+                                Inquire
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Filtering
+        function filterByType(type) {
+            currentFilter = type;
+            
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Filter properties
+            if (type === 'all') {
+                renderProperties(properties.slice(0, 6));
+            } else {
+                const filtered = properties.filter(p => p.type === type);
+                renderProperties(filtered);
+            }
+        }
+
+        function filterProperties() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const typeFilter = document.getElementById('typeFilter').value;
+            const priceFilter = document.getElementById('priceFilter').value;
+            
+            let filtered = properties.filter(p => {
+                const matchesSearch = p.location.toLowerCase().includes(searchTerm) || 
+                                    p.title.toLowerCase().includes(searchTerm);
+                const matchesType = typeFilter === 'all' || p.type === typeFilter;
+                
+                let matchesPrice = true;
+                if (priceFilter === 'low') matchesPrice = p.price < 300000;
+                else if (priceFilter === 'mid') matchesPrice = p.price >= 300000 && p.price <= 600000;
+                else if (priceFilter === 'high') matchesPrice = p.price > 600000;
+                
+                return matchesSearch && matchesType && matchesPrice;
+            });
+            
+            renderProperties(filtered);
+            showToast(`Found ${filtered.length} properties`, 'success');
+        }
+
+        // Property Detail Modal
+        function openPropertyDetail(id) {
+            const property = properties.find(p => p.id === id);
+            if (!property) return;
+            
+            const content = document.getElementById('propertyDetailContent');
+            const isSaved = savedProperties.includes(id);
+            
+            content.innerHTML = `
+                <div class="property-detail-header">
+                    <img src="${property.image}" alt="${property.title}">
+                </div>
+                <div class="property-detail-body">
+                    <div class="property-detail-grid">
+                        <div>
+                            <span class="property-type">${property.type.replace('-', ' ').toUpperCase()}</span>
+                            <h2 class="property-detail-title">${property.title}</h2>
+                            <div class="property-location" style="font-size: 1.1rem; margin-bottom: 1rem;">
+                                <i class="fas fa-map-marker-alt"></i> ${property.location}
+                            </div>
+                            <div class="property-detail-price">
+                                ₦${property.price.toLocaleString()} <span style="font-size: 1rem; color: var(--text-muted);">/ ${property.period}</span>
+                            </div>
+                            
+                            <p style="color: var(--text-secondary); margin: 1.5rem 0; line-height: 1.8;">
+                                ${property.description}
+                            </p>
+                            
+                            <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Amenities</h3>
+                            <div class="property-amenities">
+                                ${property.amenities.map(amenity => `
+                                    <div class="amenity-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>${amenity}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            
+                            <div style="margin-top: 2rem; padding: 1rem; background: var(--bg-secondary); border-radius: var(--radius);">
+                                <h4 style="margin-bottom: 0.5rem;"><i class="fas fa-info-circle" style="color: var(--primary);"></i> Property Details</h4>
+                                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem;">
+                                    <div>
+                                        <strong style="color: var(--text-muted); display: block; font-size: 0.875rem;">Bedrooms</strong>
+                                        <span style="font-size: 1.25rem; font-weight: 700;">${property.beds}</span>
+                                    </div>
+                                    <div>
+                                        <strong style="color: var(--text-muted); display: block; font-size: 0.875rem;">Bathrooms</strong>
+                                        <span style="font-size: 1.25rem; font-weight: 700;">${property.baths}</span>
+                                    </div>
+                                    <div>
+                                        <strong style="color: var(--text-muted); display: block; font-size: 0.875rem;">Area</strong>
+                                        <span style="font-size: 1.25rem; font-weight: 700;">${property.area}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="contact-card">
+                                <h3>Contact Landlord</h3>
+                                <div style="margin-bottom: 1.5rem;">
+                                    <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+                                        <div style="width: 50px; height: 50px; background: var(--bg-secondary); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                            <i class="fas fa-user" style="color: var(--primary);"></i>
+                                        </div>
+                                        <div>
+                                            <div style="font-weight: 700;">Mr. Adebayo</div>
+                                            <div style="font-size: 0.875rem; color: var(--text-muted);">Verified Landlord</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <button class="btn btn-primary" style="width: 100%; margin-bottom: 0.75rem;" onclick="showToast('Message sent to landlord!', 'success')">
+                                    <i class="fas fa-envelope"></i> Send Message
+                                </button>
+                                <button class="btn btn-secondary" style="width: 100%; margin-bottom: 0.75rem;" onclick="showToast('Phone number revealed: 08012345678', 'success')">
+                                    <i class="fas fa-phone"></i> Show Phone
+                                </button>
+                                <button class="btn ${isSaved ? 'btn-danger' : 'btn-secondary'}" style="width: 100%;" onclick="toggleSave(${property.id}); closePropertyModal();">
+                                    <i class="fas fa-heart"></i> ${isSaved ? 'Remove from Saved' : 'Save Property'}
+                                </button>
+                                
+                                <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); font-size: 0.875rem; color: var(--text-muted);">
+                                    <p><i class="fas fa-shield-alt" style="color: var(--success);"></i> Property inspected and verified by our team</p>
+                                    <p style="margin-top: 0.5rem;"><i class="fas fa-check-circle" style="color: var(--success);"></i> No agent fees required</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('propertyModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePropertyModal() {
+            document.getElementById('propertyModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Save/Toggle Favorite
+        function toggleSave(propertyId) {
+            const index = savedProperties.indexOf(propertyId);
+            if (index > -1) {
+                savedProperties.splice(index, 1);
+                showToast('Property removed from saved', 'success');
+            } else {
+                savedProperties.push(propertyId);
+                showToast('Property saved successfully', 'success');
+            }
+            localStorage.setItem('savedProperties', JSON.stringify(savedProperties));
+            renderProperties();
+        }
+
+        // Login System
+        let selectedUserType = 'student';
+
+        function openLoginModal() {
+            document.getElementById('loginModal').classList.add('active');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.remove('active');
+            document.getElementById('loginAlert').style.display = 'none';
+        }
+
+        function selectUserType(type) {
+            selectedUserType = type;
+            document.querySelectorAll('.user-type-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+            
+            // Update placeholder
+            const emailInput = document.getElementById('loginEmail');
+            if (type === 'student') {
+                emailInput.placeholder = 'student@university.edu.ng';
+            } else {
+                emailInput.placeholder = 'admin@studentnest.ng';
+            }
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Demo authentication
+            if (email.includes('student') || email.includes('admin')) {
+                currentUser = {
+                    email: email,
+                    type: selectedUserType,
+                    name: selectedUserType === 'student' ? 'Student User' : 'Admin User'
+                };
+                
+                closeLoginModal();
+                
+                if (selectedUserType === 'student') {
+                    showStudentDashboard();
+                } else {
+                    showAdminDashboard();
+                }
+                
+                showToast(`Welcome back, ${currentUser.name}!`, 'success');
+            } else {
+                showAlert('Please use a valid demo email (student@demo.com or admin@demo.com)', 'error');
+            }
+        }
+
+        function showAlert(message, type) {
+            const alert = document.getElementById('loginAlert');
+            alert.className = `alert alert-${type}`;
+            alert.textContent = message;
+            alert.style.display = 'block';
+        }
+
+        // Dashboards
+        function showStudentDashboard() {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById('studentDashboard').classList.add('active');
+            document.getElementById('mainFooter').style.display = 'none';
+            
+            // Update user info
+            document.getElementById('studentName').textContent = currentUser.name;
+            document.getElementById('studentAvatar').textContent = currentUser.name.split(' ').map(n => n[0]).join('');
+            
+            updateSavedCount();
+            renderSavedProperties();
+        }
+
+        function showAdminDashboard() {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById('adminDashboard').classList.add('active');
+            document.getElementById('mainFooter').style.display = 'none';
+        }
+
+        function showDashboardTab(tab) {
+            // Update active menu
+            document.querySelectorAll('.sidebar-menu a').forEach(a => a.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            
+            // Hide all tabs
+            document.querySelectorAll('.dashboard-tab').forEach(t => t.style.display = 'none');
+            
+            // Show selected
+            if (tab === 'overview') document.getElementById('overviewTab').style.display = 'block';
+            if (tab === 'saved') {
+                document.getElementById('savedTab').style.display = 'block';
+                renderSavedProperties();
+            }
+        }
+
+        function showAdminTab(tab) {
+            document.querySelectorAll('.sidebar-menu a').forEach(a => a.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            showToast(`${tab} tab selected (Demo)`, 'success');
+        }
+
+        function renderSavedProperties() {
+            const grid = document.getElementById('savedPropertiesGrid');
+            const saved = properties.filter(p => savedProperties.includes(p.id));
+            
+            if (saved.length === 0) {
+                grid.innerHTML = '<p style="text-align: center; color: var(--text-muted); grid-column: 1/-1; padding: 3rem;">No saved properties yet. Start browsing!</p>';
+            } else {
+                grid.innerHTML = saved.map(p => createPropertyCard(p)).join('');
+            }
+        }
+
+        function updateSavedCount() {
+            document.getElementById('savedCount').textContent = savedProperties.length;
+        }
+
+        function logout() {
+            currentUser = null;
+            document.getElementById('studentDashboard').classList.remove('active');
+            document.getElementById('adminDashboard').classList.remove('active');
+            showSection('home');
+            showToast('Logged out successfully', 'success');
+        }
+
+        // Utilities
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.className = `toast ${type} show`;
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function inquireProperty(id) {
+            if (!currentUser) {
+                openLoginModal();
+                showToast('Please login to inquire about properties', 'error');
+            } else {
+                showToast('Inquiry sent! Landlord will contact you soon.', 'success');
+            }
+        }
+
+        function loadMoreProperties() {
+            showToast('Loading more properties...', 'success');
+            // In real app, this would fetch from API
+            setTimeout(() => {
+                showToast('All properties loaded', 'success');
+            }, 1000);
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            showToast('Message sent! We will get back to you within 24 hours.', 'success');
+            e.target.reset();
+        }
+
+        function openAddPropertyModal() {
+            showToast('Add Property modal would open here (Admin only)', 'success');
+        }
+
+        // Close modals on outside click
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal').forEach(m => {
+                    m.classList.remove('active');
+                });
+                document.body.style.overflow = 'auto';
+            }
+        });
+    </script>
+</body>
+</html>
